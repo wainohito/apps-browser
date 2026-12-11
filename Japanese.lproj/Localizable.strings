@@ -14,7 +14,7 @@
 "Allow %@ to use %@?" = "%1$@ に%2$@の使用を許可しますか?";
 
 /* Source/BrowserTab.m:85 */
-"Browser remembers your answer for this site until you quit." = "Browser は終了するまで、このサイトへの回答を記憶します。";
+"Browser remembers your answer for this site until you quit." = "ブラウザは終了するまで、このサイトへの回答を記憶します。";
 
 /* Source/BrowserTab.m:86 */
 "Allow" = "許可";
@@ -113,7 +113,7 @@
 "Close Window" = "ウインドウを閉じる";
 
 /* Source/main.m:51 */
-"Open in Browser" = "Browser で開く";
+"Open in Browser" = "ブラウザで開く";
 
 /* Source/main.m:62 */
 "Hide" = "隠す";
@@ -125,7 +125,7 @@
 "Can't create %@." = "%@ を作成できません。";
 
 /* Source/WebApp.m:454 */
-"Can't copy Browser into the new app." = "Browser を新しいアプリにコピーできません。";
+"Can't copy Browser into the new app." = "ブラウザを新しいアプリにコピーできません。";
 
 /* Source/WebApp.m:474 */
 "Can't write the new app's Info-gnustep.plist." = "新しいアプリの Info-gnustep.plist を書き込めません。";

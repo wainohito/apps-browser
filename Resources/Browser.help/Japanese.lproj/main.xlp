@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Browser Help (Help → Browser Help), in Japanese: same ids and links
+     as ../main.xlp. The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>ブラウザ ヘルプ</title>
+</header>
+
+<chapter id="browsing" name="Web を見る" keywords="web address url search duckduckgo back forward reload stop アドレス 検索 戻る 進む 再読み込み 停止">
+<p>ブラウザは NextBSD の Web ブラウザです。各ウインドウの上にボタンとアドレス欄、その下にタブとページ、いちばん下にステータス行があります。</p>
+
+<img src="browser-window.png" width="720"/>
+
+<aside>
+  <h2>キーボードで</h2>
+  <table>
+    <tr><td><kbd>⌘N</kbd></td><td>新規ウインドウ</td></tr>
+    <tr><td><kbd>⌘T</kbd></td><td>新規タブ</td></tr>
+    <tr><td><kbd>⌘W</kbd></td><td>タブを閉じる</td></tr>
+    <tr><td><kbd>⌘R</kbd></td><td>再読み込み、または読み込みを停止</td></tr>
+    <tr><td><kbd>⌘[</kbd> <kbd>⌘]</kbd></td><td>戻る、進む</td></tr>
+  </table>
+  <related>
+    <ref id="tabs">タブとウインドウ</ref>
+    <ref id="trouble">うまくいかないとき</ref>
+  </related>
+</aside>
+
+
+<p><b>アドレス欄</b>に入力して <kbd>Return</kbd> を押します。<code>nextbsd.org</code> のようなアドレスなら、そのサイトを https で開きます。それ以外 (空白を含む語句や、ドットのない語) は DuckDuckGo で検索します。</p>
+
+<p><b>&lt;</b> と <b>&gt;</b> で戻ったり進んだりします。<b>再読み込み</b>でページを読み込み直します。読み込み中はボタンが<b>停止</b>になり、アドレス欄の下の細いバーに進み具合が表示されます。</p>
+
+<p>開けないページは、ページの代わりにそのことと理由が表示されます。</p>
+</chapter>
+
+<chapter id="tabs" name="タブとウインドウ" keywords="tab window new close home page タブ ウインドウ 新規 閉じる ホームページ">
+<ul>
+  <li><b>新規タブ</b> <kbd>⌘T</kbd> か、アドレス欄の端の <b>+</b> ボタンで、ホームページ (DuckDuckGo) のタブが開きます。タブをクリックするとそのタブに移ります。</li>
+  <li>ページが新しいウインドウで開こうとするリンクは、新しいタブで開きます。サイトが開くサインイン用のウインドウは、終わると自動的に閉じます。</li>
+  <li><b>タブを閉じる</b> <kbd>⌘W</kbd> で、表示しているタブを閉じます。最後のタブを閉じるとウインドウが閉じ、最後のウインドウを閉じるとブラウザが終了します。</li>
+  <li>タブやウインドウを閉じると、そのページはすぐに終わるので、再生中のビデオや曲も止まります。</li>
+</ul>
+</chapter>
+
+<chapter id="downloads" name="ファイルのダウンロード" keywords="download save file ダウンロード 保存 ファイル">
+<p>ファイルへのリンクをクリックすると、<b>Downloads</b> フォルダにダウンロードします。ウインドウの下のステータス行に進み具合が表示され、終わると保存先か、失敗した理由が表示されます。</p>
+</chapter>
+
+<chapter id="camera" name="カメラとマイク" keywords="camera microphone webcam video call permission allow カメラ マイク Web カメラ ビデオ通話 許可">
+<p>ビデオ通話などでサイトがカメラやマイクを使おうとすると、ブラウザは先に<b>許可</b>か<b>許可しない</b>かを尋ねます。</p>
+<ul>
+  <li>サイトごとに、また種類 (カメラ、マイク、その両方) ごとに 1 回尋ねます。</li>
+  <li>答えは、ブラウザを終了するまで有効です。もう一度尋ねてほしいときは、ブラウザを終了してから開き直してください。</li>
+  <li>画面の共有については、ブラウザではなく NextBSD 自体が尋ねます。</li>
+</ul>
+</chapter>
+
+<chapter id="web-apps" name="Web サイトを Dock に置く" keywords="web app dock add application site Web アプリ Dock 追加 アプリケーション サイト">
+<p><b>ブラウザ › Dock に追加...</b> で、表示しているサイトを独立したアプリにして Dock に置きます。サイトから名前とアイコンを提案するので、必要なら名前を変えて<b>追加</b>をクリックします。</p>
+<ul>
+  <li>アプリは、ホームフォルダの <b>Applications</b> フォルダに入ります。</li>
+  <li>アプリは、タブもアドレス欄もない簡素なウインドウでサイトを開きます。サイトが開くウインドウは、それぞれ別のウインドウになります。</li>
+  <li>サインインの情報はブラウザとは別に持つので、アプリの中でもう一度サイトにサインインします。</li>
+  <li>アプリでは、<b>ブラウザで開く</b> <kbd>⌘O</kbd> でページをブラウザで開き、<b>新規ウインドウ</b> <kbd>⌘N</kbd> でサイトをもう一度開きます。</li>
+</ul>
+<p>追加できるのは、アドレスが http か https で始まる Web サイトだけです。</p>
+</chapter>
+
+<chapter id="trouble" name="うまくいかないとき" keywords="problem error failed load could not open 問題 エラー 失敗 読み込めない 開けない">
+<ul>
+  <li><b>「このページを開けませんでした」</b>: ページを読み込めませんでした。理由はその下に表示されます。アドレスと、このコンピュータがネットワークにつながっているかを確かめてから、<b>再読み込み</b>をクリックしてください。</li>
+  <li><b>ページがカメラやマイクを使えないと言う</b>: <b>許可しない</b>をクリックしたのかもしれません。ブラウザは終了するまでその答えを記憶しています。終了してからページを開き直すと、もう一度尋ねます。</li>
+  <li>ステータス行の<b>「... をダウンロードできませんでした」</b>: ダウンロードが止まりました。理由はその後ろに表示されます。リンクをもう一度クリックすると、最初からやり直します。</li>
+  <li><b>Dock に追加</b>で、追加できるのは Web サイトだけだと表示される: このコンピュータ上のファイルなど、Web にないページです。ほかのメッセージは、Applications フォルダにアプリを作れなかったという意味で、何が失敗したかが表示されます。</li>
+  <li><b>入力するとサイトが開かずに検索になる</b>: <code>example.com</code> のようにドットを含めてアドレス全体を入力するか、<code>https://</code> から入力してください。</li>
+</ul>
+</chapter>
+</document>
