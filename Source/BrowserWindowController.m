@@ -50,7 +50,7 @@ static NSMutableArray *sWindows = nil;
                           | NSMiniaturizableWindowMask | NSResizableWindowMask
                     backing:NSBackingStoreBuffered
                       defer:NO];
-    [_window setTitle:WAIsWebApp() ? WAName() : @"Browser"];
+    [_window setTitle:WAIsWebApp() ? WAName() : NSLocalizedString(@"Browser", nil)];
     [_window setDelegate:(id)self];
     [_window setAcceptsMouseMovedEvents:YES];
 
@@ -78,8 +78,13 @@ static NSMutableArray *sWindows = nil;
                                action:@selector(goBack:)];              x += bw + 3;
     _forwardButton = [self _barButton:@">" frame:NSMakeRect(x, by, bw, bh)
                                action:@selector(goForward:)];           x += bw + 3;
-    _reloadButton  = [self _barButton:@"Reload" frame:NSMakeRect(x, by, 60, bh)
-                               action:@selector(reloadOrStop:)];        x += 63;
+    /* Wide enough for both of its titles, which vary by language. */
+    NSDictionary *bf = [NSDictionary dictionaryWithObject:[NSFont systemFontOfSize:[NSFont systemFontSize]]
+                                                   forKey:NSFontAttributeName];
+    CGFloat rw = MAX(60, ceil(MAX([NSLocalizedString(@"Reload", nil) sizeWithAttributes:bf].width,
+                                  [NSLocalizedString(@"Stop", nil) sizeWithAttributes:bf].width)) + 16);
+    _reloadButton  = [self _barButton:NSLocalizedString(@"Reload", nil) frame:NSMakeRect(x, by, rw, bh)
+                               action:@selector(reloadOrStop:)];        x += rw + 3;
     [_barView addSubview:_backButton];
     [_barView addSubview:_forwardButton];
     [_barView addSubview:_reloadButton];
@@ -90,7 +95,7 @@ static NSMutableArray *sWindows = nil;
     [_urlField setAutoresizingMask:NSViewWidthSizable];
     [_urlField setTarget:self];
     [_urlField setAction:@selector(urlEntered:)];
-    [[_urlField cell] setPlaceholderString:@"Enter a URL or search term"];
+    [[_urlField cell] setPlaceholderString:NSLocalizedString(@"Enter a URL or search term", nil)];
     [_barView addSubview:_urlField];
 
     NSButton *plus = [self _barButton:@"+"
@@ -297,12 +302,12 @@ static NSMutableArray *sWindows = nil;
 
     [_backButton setEnabled:[w canGoBack]];
     [_forwardButton setEnabled:[w canGoForward]];
-    [_reloadButton setTitle:[w isLoading] ? @"Stop" : @"Reload"];
+    [_reloadButton setTitle:[w isLoading] ? NSLocalizedString(@"Stop", nil) : NSLocalizedString(@"Reload", nil)];
 
     if ([w isLoading]) {
         [_progress setHidden:NO];
         [_progress setDoubleValue:[w estimatedProgress]];
-        [_status setStringValue:@"Loading..."];
+        [_status setStringValue:NSLocalizedString(@"Loading...", nil)];
     } else {
         [_progress setHidden:YES];
         [_status setStringValue:_downloadStatus ? _downloadStatus : @""];
@@ -313,7 +318,7 @@ static NSMutableArray *sWindows = nil;
         [_urlField setStringValue:u];
 
     NSString *t = [cur title];
-    [_window setTitle:[t length] ? t : (WAIsWebApp() ? WAName() : @"Browser")];
+    [_window setTitle:[t length] ? t : (WAIsWebApp() ? WAName() : NSLocalizedString(@"Browser", nil))];
 }
 
 - (void)setDownloadStatus:(NSString *)status

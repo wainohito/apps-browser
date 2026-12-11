@@ -4,6 +4,8 @@
 include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Browser
+Browser_LANGUAGES = English Japanese
+Browser_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Browser_OBJC_FILES = \
 	Source/main.m \
 	Source/BrowserWindowController.m \

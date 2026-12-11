@@ -15,26 +15,26 @@
 
 static NSMenu *buildMenu(void)
 {
-    NSMenu *menu = [[NSMenu alloc] initWithTitle:@"Browser"];
+    NSMenu *menu = [[NSMenu alloc] initWithTitle:NSLocalizedString(@"Browser", nil)];
 
-    [menu addItemWithTitle:@"New Window" action:@selector(newWindow:) keyEquivalent:@"n"];
-    [menu addItemWithTitle:@"New Tab"    action:@selector(newTab:)    keyEquivalent:@"t"];
-    [menu addItemWithTitle:@"Close Tab"  action:@selector(closeTab:)  keyEquivalent:@"w"];
-    [menu addItemWithTitle:@"Reload"     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
-    [menu addItemWithTitle:@"Back"       action:@selector(goBack:)    keyEquivalent:@"["];
-    [menu addItemWithTitle:@"Forward"    action:@selector(goForward:) keyEquivalent:@"]"];
+    [menu addItemWithTitle:NSLocalizedString(@"New Window", nil) action:@selector(newWindow:) keyEquivalent:@"n"];
+    [menu addItemWithTitle:NSLocalizedString(@"New Tab", nil)    action:@selector(newTab:)    keyEquivalent:@"t"];
+    [menu addItemWithTitle:NSLocalizedString(@"Close Tab", nil)  action:@selector(closeTab:)  keyEquivalent:@"w"];
+    [menu addItemWithTitle:NSLocalizedString(@"Reload", nil)     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
+    [menu addItemWithTitle:NSLocalizedString(@"Back", nil)       action:@selector(goBack:)    keyEquivalent:@"["];
+    [menu addItemWithTitle:NSLocalizedString(@"Forward", nil)    action:@selector(goForward:) keyEquivalent:@"]"];
 
-    NSMenu *edit = [[NSMenu alloc] initWithTitle:@"Edit"];
-    [edit addItemWithTitle:@"Cut"       action:@selector(cut:)       keyEquivalent:@"x"];
-    [edit addItemWithTitle:@"Copy"      action:@selector(copy:)      keyEquivalent:@"c"];
-    [edit addItemWithTitle:@"Paste"     action:@selector(paste:)     keyEquivalent:@"v"];
-    [edit addItemWithTitle:@"Select All" action:@selector(selectAll:) keyEquivalent:@"a"];
-    NSMenuItem *editItem = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
+    NSMenu *edit = [[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)];
+    [edit addItemWithTitle:NSLocalizedString(@"Cut", nil)       action:@selector(cut:)       keyEquivalent:@"x"];
+    [edit addItemWithTitle:NSLocalizedString(@"Copy", nil)      action:@selector(copy:)      keyEquivalent:@"c"];
+    [edit addItemWithTitle:NSLocalizedString(@"Paste", nil)     action:@selector(paste:)     keyEquivalent:@"v"];
+    [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector(selectAll:) keyEquivalent:@"a"];
+    NSMenuItem *editItem = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
     [menu setSubmenu:edit forItem:editItem];
     [edit release];
 
-    [menu addItemWithTitle:@"Add to Dock\u2026" action:@selector(addToDock:) keyEquivalent:@""];
-    [menu addItemWithTitle:@"Quit" action:@selector(terminate:) keyEquivalent:@"q"];
+    [menu addItemWithTitle:NSLocalizedString(@"Add to Dock…", nil) action:@selector(addToDock:) keyEquivalent:@""];
+    [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector(terminate:) keyEquivalent:@"q"];
     return [menu autorelease];
 }
 
@@ -43,24 +43,24 @@ static NSMenu *buildWebAppMenu(void)
 {
     NSMenu *menu = [[NSMenu alloc] initWithTitle:WAName()];
 
-    [menu addItemWithTitle:@"New Window" action:@selector(newWindow:) keyEquivalent:@"n"];
-    [menu addItemWithTitle:@"Close Window" action:@selector(performClose:) keyEquivalent:@"w"];
-    [menu addItemWithTitle:@"Reload"     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
-    [menu addItemWithTitle:@"Back"       action:@selector(goBack:)    keyEquivalent:@"["];
-    [menu addItemWithTitle:@"Forward"    action:@selector(goForward:) keyEquivalent:@"]"];
-    [menu addItemWithTitle:@"Open in Browser" action:@selector(openInBrowser:) keyEquivalent:@"o"];
+    [menu addItemWithTitle:NSLocalizedString(@"New Window", nil) action:@selector(newWindow:) keyEquivalent:@"n"];
+    [menu addItemWithTitle:NSLocalizedString(@"Close Window", nil) action:@selector(performClose:) keyEquivalent:@"w"];
+    [menu addItemWithTitle:NSLocalizedString(@"Reload", nil)     action:@selector(reloadOrStop:) keyEquivalent:@"r"];
+    [menu addItemWithTitle:NSLocalizedString(@"Back", nil)       action:@selector(goBack:)    keyEquivalent:@"["];
+    [menu addItemWithTitle:NSLocalizedString(@"Forward", nil)    action:@selector(goForward:) keyEquivalent:@"]"];
+    [menu addItemWithTitle:NSLocalizedString(@"Open in Browser", nil) action:@selector(openInBrowser:) keyEquivalent:@"o"];
 
-    NSMenu *edit = [[NSMenu alloc] initWithTitle:@"Edit"];
-    [edit addItemWithTitle:@"Cut"       action:@selector(cut:)       keyEquivalent:@"x"];
-    [edit addItemWithTitle:@"Copy"      action:@selector(copy:)      keyEquivalent:@"c"];
-    [edit addItemWithTitle:@"Paste"     action:@selector(paste:)     keyEquivalent:@"v"];
-    [edit addItemWithTitle:@"Select All" action:@selector(selectAll:) keyEquivalent:@"a"];
-    NSMenuItem *editItem = (NSMenuItem *)[menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
+    NSMenu *edit = [[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)];
+    [edit addItemWithTitle:NSLocalizedString(@"Cut", nil)       action:@selector(cut:)       keyEquivalent:@"x"];
+    [edit addItemWithTitle:NSLocalizedString(@"Copy", nil)      action:@selector(copy:)      keyEquivalent:@"c"];
+    [edit addItemWithTitle:NSLocalizedString(@"Paste", nil)     action:@selector(paste:)     keyEquivalent:@"v"];
+    [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector(selectAll:) keyEquivalent:@"a"];
+    NSMenuItem *editItem = (NSMenuItem *)[menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
     [menu setSubmenu:edit forItem:editItem];
     [edit release];
 
-    [menu addItemWithTitle:@"Hide" action:@selector(hide:) keyEquivalent:@"h"];
-    [menu addItemWithTitle:@"Quit" action:@selector(terminate:) keyEquivalent:@"q"];
+    [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector(hide:) keyEquivalent:@"h"];
+    [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector(terminate:) keyEquivalent:@"q"];
     return [menu autorelease];
 }
 

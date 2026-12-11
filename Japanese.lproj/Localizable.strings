@@ -1,0 +1,150 @@
+/* Source/BrowserTab.m:17, Source/BrowserTab.m:217, Source/main.m:21 */
+"New Tab" = "新規タブ";
+
+/* Source/BrowserTab.m:75 */
+"your camera and microphone" = "カメラとマイク";
+
+/* Source/BrowserTab.m:76 */
+"your camera" = "カメラ";
+
+/* Source/BrowserTab.m:76 */
+"your microphone" = "マイク";
+
+/* Source/BrowserTab.m:84 */
+"Allow %@ to use %@?" = "%1$@ に%2$@の使用を許可しますか?";
+
+/* Source/BrowserTab.m:85 */
+"Browser remembers your answer for this site until you quit." = "Browser は終了するまで、このサイトへの回答を記憶します。";
+
+/* Source/BrowserTab.m:86 */
+"Allow" = "許可";
+
+/* Source/BrowserTab.m:86 */
+"Don't Allow" = "許可しない";
+
+/* Source/BrowserTab.m:132 */
+"Untitled" = "名称未設定";
+
+/* Source/BrowserTab.m:245, Source/BrowserTab.m:249 */
+"Failed to load" = "読み込めませんでした";
+
+/* Source/BrowserTab.m:246 */
+"Could not open this page" = "このページを開けませんでした";
+
+/* Source/BrowserTab.m:270 */
+"%.1f GB" = "%.1f GB";
+
+/* Source/BrowserTab.m:272 */
+"%.0f MB" = "%.0f MB";
+
+/* Source/BrowserTab.m:274 */
+"%.0f KB" = "%.0f KB";
+
+/* Source/BrowserTab.m:275 */
+"%lld bytes" = "%lld バイト";
+
+/* Source/BrowserTab.m:281 */
+"Downloading %@..." = "%@ をダウンロード中...";
+
+/* Source/BrowserTab.m:290 */
+"Downloading %@ - %d%% (%@ of %@)" = "%1$@ をダウンロード中 - %2$d%% (%4$@ 中 %3$@)";
+
+/* Source/BrowserTab.m:293 */
+"Downloading %@ - %@" = "%1$@ をダウンロード中 - %2$@";
+
+/* Source/BrowserTab.m:301 */
+"Downloaded %@ to %@" = "%1$@ を %2$@ にダウンロードしました";
+
+/* Source/BrowserTab.m:302 */
+"Downloads" = "ダウンロード";
+
+/* Source/BrowserTab.m:308 */
+"Download of %@ failed: %@" = "%1$@ をダウンロードできませんでした: %2$@";
+
+/* Source/BrowserWindowController.m:53, Source/BrowserWindowController.m:321, Source/main.m:18, Source/WebApp.m:135, Source/WebApp.m:138 */
+"Browser" = "ブラウザ";
+
+/* Source/BrowserWindowController.m:84, Source/BrowserWindowController.m:86, Source/BrowserWindowController.m:305, Source/main.m:23, Source/main.m:48 */
+"Reload" = "再読み込み";
+
+/* Source/BrowserWindowController.m:85, Source/BrowserWindowController.m:305 */
+"Stop" = "停止";
+
+/* Source/BrowserWindowController.m:98 */
+"Enter a URL or search term" = "URL または検索語を入力";
+
+/* Source/BrowserWindowController.m:310 */
+"Loading..." = "読み込み中...";
+
+/* Source/main.m:20, Source/main.m:46 */
+"New Window" = "新規ウインドウ";
+
+/* Source/main.m:22 */
+"Close Tab" = "タブを閉じる";
+
+/* Source/main.m:24, Source/main.m:49 */
+"Back" = "戻る";
+
+/* Source/main.m:25, Source/main.m:50 */
+"Forward" = "進む";
+
+/* Source/main.m:27, Source/main.m:32, Source/main.m:53, Source/main.m:58 */
+"Edit" = "編集";
+
+/* Source/main.m:28, Source/main.m:54 */
+"Cut" = "カット";
+
+/* Source/main.m:29, Source/main.m:55 */
+"Copy" = "コピー";
+
+/* Source/main.m:30, Source/main.m:56 */
+"Paste" = "ペースト";
+
+/* Source/main.m:31, Source/main.m:57 */
+"Select All" = "すべてを選択";
+
+/* Source/main.m:36 */
+"Add to Dock…" = "Dock に追加...";
+
+/* Source/main.m:37, Source/main.m:63 */
+"Quit" = "終了";
+
+/* Source/main.m:47 */
+"Close Window" = "ウインドウを閉じる";
+
+/* Source/main.m:51 */
+"Open in Browser" = "Browser で開く";
+
+/* Source/main.m:62 */
+"Hide" = "隠す";
+
+/* Source/WebApp.m:397 */
+"Web App" = "Web アプリ";
+
+/* Source/WebApp.m:450 */
+"Can't create %@." = "%@ を作成できません。";
+
+/* Source/WebApp.m:454 */
+"Can't copy Browser into the new app." = "Browser を新しいアプリにコピーできません。";
+
+/* Source/WebApp.m:474 */
+"Can't write the new app's Info-gnustep.plist." = "新しいアプリの Info-gnustep.plist を書き込めません。";
+
+/* Source/WebApp.m:530, Source/WebApp.m:676, Source/WebApp.m:697 */
+"Add to Dock" = "Dock に追加";
+
+/* Source/WebApp.m:537 */
+"Add this website to the Dock as an app:" = "この Web サイトをアプリとして Dock に追加:";
+
+/* Source/WebApp.m:541 */
+"Add" = "追加";
+
+/* Source/WebApp.m:545 */
+"Cancel" = "キャンセル";
+
+/* Source/WebApp.m:677 */
+"The web app couldn't be made." = "Web アプリを作成できませんでした。";
+
+/* Source/WebApp.m:697 */
+"Only a website (http or https) can be added to the Dock." = "Dock に追加できるのは Web サイト (http または https) だけです。";
+

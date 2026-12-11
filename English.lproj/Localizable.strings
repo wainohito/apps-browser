@@ -1,0 +1,150 @@
+/* Source/BrowserTab.m:17, Source/BrowserTab.m:217, Source/main.m:21 */
+"New Tab" = "New Tab";
+
+/* Source/BrowserTab.m:75 */
+"your camera and microphone" = "your camera and microphone";
+
+/* Source/BrowserTab.m:76 */
+"your camera" = "your camera";
+
+/* Source/BrowserTab.m:76 */
+"your microphone" = "your microphone";
+
+/* Source/BrowserTab.m:84 */
+"Allow %@ to use %@?" = "Allow %@ to use %@?";
+
+/* Source/BrowserTab.m:85 */
+"Browser remembers your answer for this site until you quit." = "Browser remembers your answer for this site until you quit.";
+
+/* Source/BrowserTab.m:86 */
+"Allow" = "Allow";
+
+/* Source/BrowserTab.m:86 */
+"Don't Allow" = "Don't Allow";
+
+/* Source/BrowserTab.m:132 */
+"Untitled" = "Untitled";
+
+/* Source/BrowserTab.m:245, Source/BrowserTab.m:249 */
+"Failed to load" = "Failed to load";
+
+/* Source/BrowserTab.m:246 */
+"Could not open this page" = "Could not open this page";
+
+/* Source/BrowserTab.m:270 */
+"%.1f GB" = "%.1f GB";
+
+/* Source/BrowserTab.m:272 */
+"%.0f MB" = "%.0f MB";
+
+/* Source/BrowserTab.m:274 */
+"%.0f KB" = "%.0f KB";
+
+/* Source/BrowserTab.m:275 */
+"%lld bytes" = "%lld bytes";
+
+/* Source/BrowserTab.m:281 */
+"Downloading %@..." = "Downloading %@...";
+
+/* Source/BrowserTab.m:290 */
+"Downloading %@ - %d%% (%@ of %@)" = "Downloading %@ - %d%% (%@ of %@)";
+
+/* Source/BrowserTab.m:293 */
+"Downloading %@ - %@" = "Downloading %@ - %@";
+
+/* Source/BrowserTab.m:301 */
+"Downloaded %@ to %@" = "Downloaded %@ to %@";
+
+/* Source/BrowserTab.m:302 */
+"Downloads" = "Downloads";
+
+/* Source/BrowserTab.m:308 */
+"Download of %@ failed: %@" = "Download of %@ failed: %@";
+
+/* Source/BrowserWindowController.m:53, Source/BrowserWindowController.m:321, Source/main.m:18, Source/WebApp.m:135, Source/WebApp.m:138 */
+"Browser" = "Browser";
+
+/* Source/BrowserWindowController.m:84, Source/BrowserWindowController.m:86, Source/BrowserWindowController.m:305, Source/main.m:23, Source/main.m:48 */
+"Reload" = "Reload";
+
+/* Source/BrowserWindowController.m:85, Source/BrowserWindowController.m:305 */
+"Stop" = "Stop";
+
+/* Source/BrowserWindowController.m:98 */
+"Enter a URL or search term" = "Enter a URL or search term";
+
+/* Source/BrowserWindowController.m:310 */
+"Loading..." = "Loading...";
+
+/* Source/main.m:20, Source/main.m:46 */
+"New Window" = "New Window";
+
+/* Source/main.m:22 */
+"Close Tab" = "Close Tab";
+
+/* Source/main.m:24, Source/main.m:49 */
+"Back" = "Back";
+
+/* Source/main.m:25, Source/main.m:50 */
+"Forward" = "Forward";
+
+/* Source/main.m:27, Source/main.m:32, Source/main.m:53, Source/main.m:58 */
+"Edit" = "Edit";
+
+/* Source/main.m:28, Source/main.m:54 */
+"Cut" = "Cut";
+
+/* Source/main.m:29, Source/main.m:55 */
+"Copy" = "Copy";
+
+/* Source/main.m:30, Source/main.m:56 */
+"Paste" = "Paste";
+
+/* Source/main.m:31, Source/main.m:57 */
+"Select All" = "Select All";
+
+/* Source/main.m:36 */
+"Add to Dock…" = "Add to Dock…";
+
+/* Source/main.m:37, Source/main.m:63 */
+"Quit" = "Quit";
+
+/* Source/main.m:47 */
+"Close Window" = "Close Window";
+
+/* Source/main.m:51 */
+"Open in Browser" = "Open in Browser";
+
+/* Source/main.m:62 */
+"Hide" = "Hide";
+
+/* Source/WebApp.m:397 */
+"Web App" = "Web App";
+
+/* Source/WebApp.m:450 */
+"Can't create %@." = "Can't create %@.";
+
+/* Source/WebApp.m:454 */
+"Can't copy Browser into the new app." = "Can't copy Browser into the new app.";
+
+/* Source/WebApp.m:474 */
+"Can't write the new app's Info-gnustep.plist." = "Can't write the new app's Info-gnustep.plist.";
+
+/* Source/WebApp.m:530, Source/WebApp.m:676, Source/WebApp.m:697 */
+"Add to Dock" = "Add to Dock";
+
+/* Source/WebApp.m:537 */
+"Add this website to the Dock as an app:" = "Add this website to the Dock as an app:";
+
+/* Source/WebApp.m:541 */
+"Add" = "Add";
+
+/* Source/WebApp.m:545 */
+"Cancel" = "Cancel";
+
+/* Source/WebApp.m:677 */
+"The web app couldn't be made." = "The web app couldn't be made.";
+
+/* Source/WebApp.m:697 */
+"Only a website (http or https) can be added to the Dock." = "Only a website (http or https) can be added to the Dock.";
+

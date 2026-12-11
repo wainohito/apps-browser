@@ -14,7 +14,7 @@
     if (!self) return nil;
 
     _controller = controller;
-    _title = [@"New Tab" copy];
+    _title = [NSLocalizedString(@"New Tab", nil) copy];
 
     _webView = [[WebView alloc] initWithFrame:NSMakeRect(0, 0, 1024, 700)];
     [_webView setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
@@ -72,8 +72,8 @@ static NSString *siteOfOrigin(NSString *origin)
         mediaDecisions = [[NSMutableDictionary alloc] init];
 
     NSString *site = siteOfOrigin(origin ? origin : @"");
-    NSString *what = (audio && video) ? @"your camera and microphone"
-                   : video ? @"your camera" : @"your microphone";
+    NSString *what = (audio && video) ? NSLocalizedString(@"your camera and microphone", nil)
+                   : video ? NSLocalizedString(@"your camera", nil) : NSLocalizedString(@"your microphone", nil);
     NSString *key = [NSString stringWithFormat:@"%@ %d%d", site, audio, video];
 
     NSNumber *known = [mediaDecisions objectForKey:key];
@@ -81,9 +81,9 @@ static NSString *siteOfOrigin(NSString *origin)
         return [known boolValue];
 
     NSInteger r = NSRunAlertPanel(
-        [NSString stringWithFormat:@"Allow %@ to use %@?", site, what],
-        @"Browser remembers your answer for this site until you quit.",
-        @"Allow", @"Don't Allow", nil);
+        [NSString stringWithFormat:NSLocalizedString(@"Allow %@ to use %@?", nil), site, what],
+        NSLocalizedString(@"Browser remembers your answer for this site until you quit.", nil),
+        NSLocalizedString(@"Allow", nil), NSLocalizedString(@"Don't Allow", nil), nil);
     BOOL allow = (r == NSAlertDefaultReturn);
     [mediaDecisions setObject:[NSNumber numberWithBool:allow] forKey:key];
     return allow;
@@ -129,7 +129,7 @@ static NSString *siteOfOrigin(NSString *origin)
 {
     if (t == _title) return;
     [_title release];
-    _title = [([t length] ? t : @"Untitled") copy];
+    _title = [([t length] ? t : NSLocalizedString(@"Untitled", nil)) copy];
 
     /* Keep tab labels short enough to stay readable. */
     NSString *label = _title;
@@ -214,7 +214,7 @@ static NSString *const BrowserReturnSubmitsLikeClick =
     [s evaluateJavaScript:BrowserReturnSubmitsLikeClick completionHandler:nil];
     _loading = NO;
     _progress = 1.0;
-    if (![_title length] || [_title isEqualToString:@"New Tab"]) {
+    if (![_title length] || [_title isEqualToString:NSLocalizedString(@"New Tab", nil)]) {
         NSString *t = [s mainFrameTitle];
         if ([t length]) [self _setTitle:t];
     }
@@ -238,13 +238,15 @@ static NSString *const BrowserReturnSubmitsLikeClick =
 
     /* Show the failure in the page itself, the way a real browser does. */
     NSString *html = [NSString stringWithFormat:
-        @"<html><head><meta charset='utf-8'><title>Failed to load</title></head>"
+        @"<html><head><meta charset='utf-8'><title>%@</title></head>"
          "<body style=\"font:14px sans-serif;margin:3em;color:#333\">"
-         "<h2 style='font-weight:600'>Could not open this page</h2>"
+         "<h2 style='font-weight:600'>%@</h2>"
          "<p style='color:#666'>%@</p></body></html>",
+        NSLocalizedString(@"Failed to load", nil),
+        NSLocalizedString(@"Could not open this page", nil),
         [e localizedDescription]];
     [s loadHTMLString:html baseURL:nil];
-    [self _setTitle:@"Failed to load"];
+    [self _setTitle:NSLocalizedString(@"Failed to load", nil)];
     [_controller tabDidChangeState:self];
 }
 
@@ -265,18 +267,18 @@ static NSString *downloadName(WebDownload *d)
 static NSString *byteCount(long long n)
 {
     if (n >= 1000000000LL)
-        return [NSString stringWithFormat:@"%.1f GB", n / 1e9];
+        return [NSString stringWithFormat:NSLocalizedString(@"%.1f GB", nil), n / 1e9];
     if (n >= 1000000LL)
-        return [NSString stringWithFormat:@"%.0f MB", n / 1e6];
+        return [NSString stringWithFormat:NSLocalizedString(@"%.0f MB", nil), n / 1e6];
     if (n >= 1000LL)
-        return [NSString stringWithFormat:@"%.0f KB", n / 1e3];
-    return [NSString stringWithFormat:@"%lld bytes", n];
+        return [NSString stringWithFormat:NSLocalizedString(@"%.0f KB", nil), n / 1e3];
+    return [NSString stringWithFormat:NSLocalizedString(@"%lld bytes", nil), n];
 }
 
 - (void)webView:(WebView *)s downloadDidBegin:(WebDownload *)d
 {
     (void)s;
-    [_controller setDownloadStatus:[NSString stringWithFormat:@"Downloading %@...", downloadName(d)]];
+    [_controller setDownloadStatus:[NSString stringWithFormat:NSLocalizedString(@"Downloading %@...", nil), downloadName(d)]];
 }
 
 - (void)webView:(WebView *)s downloadDidChangeProgress:(WebDownload *)d
@@ -285,10 +287,10 @@ static NSString *byteCount(long long n)
     long long got = (long long)[d receivedLength], total = [d expectedLength];
     NSString *status;
     if (total > 0)
-        status = [NSString stringWithFormat:@"Downloading %@ - %d%% (%@ of %@)", downloadName(d),
+        status = [NSString stringWithFormat:NSLocalizedString(@"Downloading %@ - %d%% (%@ of %@)", nil), downloadName(d),
                      (int)(100.0 * got / total), byteCount(got), byteCount(total)];
     else
-        status = [NSString stringWithFormat:@"Downloading %@ - %@", downloadName(d), byteCount(got)];
+        status = [NSString stringWithFormat:NSLocalizedString(@"Downloading %@ - %@", nil), downloadName(d), byteCount(got)];
     [_controller setDownloadStatus:status];
 }
 
@@ -296,14 +298,14 @@ static NSString *byteCount(long long n)
 {
     (void)s;
     NSString *folder = [[[d destinationPath] stringByDeletingLastPathComponent] lastPathComponent];
-    [_controller setDownloadStatus:[NSString stringWithFormat:@"Downloaded %@ to %@",
-                                       downloadName(d), [folder length] ? folder : @"Downloads"]];
+    [_controller setDownloadStatus:[NSString stringWithFormat:NSLocalizedString(@"Downloaded %@ to %@", nil),
+                                       downloadName(d), [folder length] ? folder : NSLocalizedString(@"Downloads", nil)]];
 }
 
 - (void)webView:(WebView *)s download:(WebDownload *)d didFailWithError:(NSError *)e
 {
     (void)s;
-    [_controller setDownloadStatus:[NSString stringWithFormat:@"Download of %@ failed: %@",
+    [_controller setDownloadStatus:[NSString stringWithFormat:NSLocalizedString(@"Download of %@ failed: %@", nil),
                                        downloadName(d), [e localizedDescription]]];
 }
 

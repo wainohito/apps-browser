@@ -132,10 +132,10 @@ static BOOL WACopyPrograms(NSString *browser, NSString *path, NSString *name, BO
         return WACopyProgram(start, [fm fileExistsAtPath:own] ? own
                                  : [path stringByAppendingPathComponent:name], changed);
     }
-    if (!WAIsBinary(WACPUProgram(browser, mine, @"Browser")))
+    if (!WAIsBinary(WACPUProgram(browser, mine, NSLocalizedString(@"Browser", nil))))
         return NO;
     for (NSString *cpu in cpus) {
-        NSString *from = WACPUProgram(browser, cpu, @"Browser");
+        NSString *from = WACPUProgram(browser, cpu, NSLocalizedString(@"Browser", nil));
 
         if (WAIsBinary(from) && !WACopyProgram(from, WACPUProgram(path, cpu, name), changed))
             return NO;
@@ -394,7 +394,7 @@ static NSString *WASafeName(NSString *name)
                             range:NSMakeRange(0, [s length])];
     while ([s hasPrefix:@"."])
         [s deleteCharactersInRange:NSMakeRange(0, 1)];
-    return [s length] ? s : @"Web App";
+    return [s length] ? s : NSLocalizedString(@"Web App", nil);
 }
 
 /* "Jitsi Meet" → "jitsi-meet", for the bundle identifier. */
@@ -447,11 +447,11 @@ static NSString *WAMakeBundle(NSString *name, NSString *url, NSImage *icon, NSSt
     }
     res = [path stringByAppendingPathComponent:@"Resources"];
     if (![fm createDirectoryAtPath:res withIntermediateDirectories:YES attributes:nil error:NULL]) {
-        *why = [NSString stringWithFormat:@"Can't create %@.", path];
+        *why = [NSString stringWithFormat:NSLocalizedString(@"Can't create %@.", nil), path];
         return nil;
     }
     if (!WACopyPrograms([[NSBundle mainBundle] bundlePath], path, base, &changed)) {
-        *why = @"Can't copy Browser into the new app.";
+        *why = NSLocalizedString(@"Can't copy Browser into the new app.", nil);
         return nil;
     }
     info = [NSMutableDictionary dictionary];
@@ -471,7 +471,7 @@ static NSString *WAMakeBundle(NSString *name, NSString *url, NSImage *icon, NSSt
     }
     if (![info writeToFile:[res stringByAppendingPathComponent:@"Info-gnustep.plist"]
                 atomically:YES]) {
-        *why = @"Can't write the new app's Info-gnustep.plist.";
+        *why = NSLocalizedString(@"Can't write the new app's Info-gnustep.plist.", nil);
         return nil;
     }
     return path;
@@ -527,22 +527,22 @@ static NSString *WAAskName(NSString *name, NSImage *icon, NSString *url)
     NSInteger answer;
     NSString *result = nil;
 
-    [panel setTitle:@"Add to Dock"];
+    [panel setTitle:NSLocalizedString(@"Add to Dock", nil)];
     [iv setImage:icon];
     [iv setImageScaling:NSImageScaleProportionallyUpOrDown];
     for (NSTextField *t in [NSArray arrayWithObjects:label, site, nil]) {
         [t setEditable:NO]; [t setBordered:NO]; [t setBezeled:NO];
         [t setDrawsBackground:NO]; [t setSelectable:NO];
     }
-    [label setStringValue:@"Add this website to the Dock as an app:"];
+    [label setStringValue:NSLocalizedString(@"Add this website to the Dock as an app:", nil)];
     [site setStringValue:[[NSURL URLWithString:url] host] ?: url];
     [site setFont:[NSFont systemFontOfSize:11.0]];	/* small print */
     [field setStringValue:name];
-    [add setTitle:@"Add"];
+    [add setTitle:NSLocalizedString(@"Add", nil)];
     [add setKeyEquivalent:@"\r"];
     [add setTarget:NSApp]; [add setAction:@selector(stopModal)];
     [add setTag:NSModalResponseOK];
-    [cancel setTitle:@"Cancel"];
+    [cancel setTitle:NSLocalizedString(@"Cancel", nil)];
     [cancel setKeyEquivalent:@"\033"];
     [cancel setTarget:NSApp]; [cancel setAction:@selector(abortModal)];
     [cv addSubview:iv]; [cv addSubview:label]; [cv addSubview:site];
@@ -673,8 +673,8 @@ static NSString *WAAskName(NSString *name, NSImage *icon, NSString *url)
         why = [NSString stringWithFormat:@"%@", [localException reason]];
     NS_ENDHANDLER
     if (!path) {
-        NSRunAlertPanel(@"Add to Dock", @"%@", @"OK", nil, nil,
-                        why ?: @"The web app couldn't be made.");
+        NSRunAlertPanel(NSLocalizedString(@"Add to Dock", nil), @"%@", @"OK", nil, nil,
+                        why ?: NSLocalizedString(@"The web app couldn't be made.", nil));
         return;
     }
     [[NSDistributedNotificationCenter defaultCenter]
@@ -694,7 +694,7 @@ void WAAddToDock(WebView *view, NSString *title, NSWindow *parent)
 
     (void)parent;
     if (![pageURL hasPrefix:@"http"]) {
-        NSRunAlertPanel(@"Add to Dock", @"Only a website (http or https) can be added to the Dock.",
+        NSRunAlertPanel(NSLocalizedString(@"Add to Dock", nil), NSLocalizedString(@"Only a website (http or https) can be added to the Dock.", nil),
                         @"OK", nil, nil);
         return;
     }
